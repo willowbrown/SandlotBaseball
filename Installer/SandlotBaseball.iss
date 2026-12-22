@@ -1,7 +1,9 @@
 ; Build the game first (Baseball > Build Windows Player), then compile with Inno Setup 6.
 [Setup]
 AppName=Sandlot Baseball
-AppVersion=1.0.0
+AppVersion=1.0.1
+SetupIconFile=SandlotBaseball.ico
+UninstallDisplayIcon={app}\BaseballGame.exe
 AppPublisher=WilBrown Creative
 AppPublisherURL=https://wilbrown.net/sandlotbaseball/
 DefaultDirName={autopf}\Sandlot Baseball

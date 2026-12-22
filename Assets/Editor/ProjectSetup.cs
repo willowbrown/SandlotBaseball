@@ -42,6 +42,18 @@ public static class ProjectSetup
         AssetDatabase.SaveAssets();
     }
 
+    static void ApplyIcon()
+    {
+        const string path = "Assets/Icon/AppIcon.png";
+        var icon = AssetDatabase.LoadAssetAtPath<Texture2D>(path);
+        if (icon == null) { Debug.LogWarning("No icon at " + path); return; }
+        var target = UnityEditor.Build.NamedBuildTarget.Standalone;
+        var icons = new Texture2D[PlayerSettings.GetIconSizes(target, IconKind.Any).Length];
+        for (int i = 0; i < icons.Length; i++) icons[i] = icon;
+        PlayerSettings.SetIcons(target, icons, IconKind.Any);
+        AssetDatabase.SaveAssets();
+    }
+
     static void CreateSurfaceMaterial()
     {
         const string path = "Assets/Resources/Surface.mat";
@@ -53,6 +65,7 @@ public static class ProjectSetup
     {
         if (!File.Exists(ScenePath)) CreateScene();
         CreateSurfaceMaterial();
+        ApplyIcon();
         var report = BuildPipeline.BuildPlayer(EditorBuildSettings.scenes, "Build/BaseballGame.exe",
                                                BuildTarget.StandaloneWindows64, BuildOptions.None);
         Debug.Log("BUILD " + report.summary.result);
